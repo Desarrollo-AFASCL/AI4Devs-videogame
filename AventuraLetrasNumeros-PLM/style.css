@@ -1,0 +1,704 @@
+/* Estilos para "Aventura de las Letras y los Números" */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Sans MS', 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+#game-container {
+    width: 100%;
+    max-width: 900px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    min-height: 600px;
+}
+
+.screen {
+    display: none;
+    padding: 30px;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Pantalla de inicio */
+#start-screen {
+    text-align: center;
+}
+
+.start-content h1 {
+    color: #667eea;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.character-intro {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 30px 0;
+    color: white;
+}
+
+.explorer-character {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.character-intro p {
+    font-size: 1.2em;
+    line-height: 1.6;
+}
+
+/* Botones */
+.game-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.3em;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    font-family: 'Comic Sans MS', sans-serif;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s ease;
+}
+
+.game-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+}
+
+.game-btn:active {
+    transform: translateY(0);
+}
+
+.game-btn.secondary {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    box-shadow: 0 5px 15px rgba(240, 147, 251, 0.4);
+}
+
+/* Selección de mundos */
+#world-selection h2 {
+    text-align: center;
+    color: #667eea;
+    font-size: 2em;
+    margin-bottom: 30px;
+}
+
+.worlds-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.world-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.world-card:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.world-card.locked {
+    background: linear-gradient(135deg, #ccc 0%, #999 100%);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.world-card.locked:hover {
+    transform: none;
+}
+
+.world-icon {
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
+.world-name {
+    font-size: 1.3em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.world-progress {
+    font-size: 0.9em;
+    opacity: 0.9;
+}
+
+/* Pantalla de juego */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px 15px 0 0;
+    color: white;
+}
+
+.score-info {
+    display: flex;
+    gap: 20px;
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 1.5em;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+#game-content {
+    padding: 30px;
+    min-height: 400px;
+}
+
+/* Minijuego: Ordenar letras */
+.word-game {
+    text-align: center;
+}
+
+.word-game h3 {
+    color: #667eea;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+.word-display {
+    font-size: 3em;
+    color: #764ba2;
+    margin: 30px 0;
+    font-weight: bold;
+}
+
+.letters-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+.letter-drag {
+    font-size: 3em;
+    padding: 20px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border-radius: 15px;
+    cursor: grab;
+    user-select: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.letter-drag:hover {
+    transform: scale(1.1);
+}
+
+.letter-drag.dragging {
+    opacity: 0.5;
+    cursor: grabbing;
+}
+
+.answer-slots {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.answer-slot {
+    width: 80px;
+    height: 80px;
+    border: 4px dashed #667eea;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3em;
+    background: rgba(102, 126, 234, 0.1);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.answer-slot.filled {
+    border-color: #4caf50;
+    background: rgba(76, 175, 80, 0.2);
+}
+
+.answer-slot.drag-over {
+    border-color: #764ba2;
+    background: rgba(118, 75, 162, 0.3);
+    transform: scale(1.1);
+}
+
+/* Estilos para letras dentro de los slots */
+.answer-slot .letter-drag {
+    font-size: 2.5rem;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+    box-shadow: none;
+    margin: 0;
+    transform: none !important;
+}
+
+.answer-slot .letter-drag:hover {
+    transform: none !important;
+}
+
+/* Minijuego: Resolver sumas */
+.math-game {
+    text-align: center;
+}
+
+.math-game h3 {
+    color: #667eea;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+.math-problem {
+    font-size: 4em;
+    color: #764ba2;
+    margin: 30px 0;
+    font-weight: bold;
+}
+
+.answer-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.answer-option {
+    font-size: 2.5em;
+    padding: 25px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border: none;
+    font-family: 'Comic Sans MS', sans-serif;
+    font-weight: bold;
+}
+
+.answer-option:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.answer-option:active {
+    transform: translateY(0) scale(1);
+}
+
+.answer-option.correct {
+    background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+}
+
+.answer-option.incorrect {
+    background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+}
+
+/* Minijuego: Unir objetos */
+.matching-game {
+    text-align: center;
+}
+
+.matching-game h3 {
+    color: #667eea;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+.matching-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.match-item {
+    padding: 20px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border: 4px solid transparent;
+}
+
+.match-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.match-item.selected {
+    border-color: #667eea;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.match-item.matched {
+    border-color: #4caf50;
+    background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+    opacity: 0.7;
+    cursor: default;
+}
+
+.match-icon {
+    font-size: 4em;
+    margin-bottom: 10px;
+}
+
+.match-text {
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+/* Game footer */
+.game-footer {
+    padding: 15px;
+    background: #f5f5f5;
+    border-radius: 0 0 15px 15px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Pantalla de resultados */
+.results-content {
+    text-align: center;
+    padding: 30px;
+}
+
+#result-title {
+    color: #667eea;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+#result-message {
+    font-size: 1.3em;
+    color: #555;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.rewards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.reward-item {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    padding: 20px 30px;
+    border-radius: 15px;
+    font-size: 1.5em;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Pantalla de desbloqueo */
+.unlock-content {
+    text-align: center;
+    padding: 40px;
+}
+
+#unlock-title {
+    color: #667eea;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+}
+
+#unlock-reward {
+    font-size: 120px;
+    margin: 30px 0;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+#unlock-message {
+    font-size: 1.3em;
+    color: #555;
+    margin: 30px 0;
+    line-height: 1.6;
+}
+
+/* Modal de pausa */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content h3 {
+    color: #667eea;
+    font-size: 2em;
+    margin-bottom: 30px;
+}
+
+/* Animaciones de éxito */
+.success-animation {
+    animation: successPop 0.6s ease;
+}
+
+@keyframes successPop {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Minijuego: Juego de la Memoria */
+.memory-game {
+    text-align: center;
+}
+
+.memory-game h3 {
+    color: #667eea;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+.memory-grid {
+    display: grid;
+    gap: 15px;
+    margin: 30px auto;
+    max-width: 600px;
+    justify-items: center;
+}
+
+.memory-card {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    cursor: pointer;
+    perspective: 1000px;
+    transition: transform 0.3s ease;
+}
+
+.memory-card:hover {
+    transform: scale(1.05);
+}
+
+.memory-card-front,
+.memory-card-back {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3em;
+    transition: transform 0.6s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.memory-card-front {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transform: rotateY(0deg);
+    font-weight: bold;
+    font-size: 2.5em;
+}
+
+.memory-card-back {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    transform: rotateY(180deg);
+}
+
+.memory-card.flipped .memory-card-front {
+    transform: rotateY(180deg);
+}
+
+.memory-card.flipped .memory-card-back {
+    transform: rotateY(0deg);
+}
+
+.memory-card.matched {
+    cursor: default;
+    opacity: 0.8;
+}
+
+.memory-card.matched .memory-card-back {
+    background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+}
+
+.memory-card.matched:hover {
+    transform: none;
+}
+
+.memory-stats {
+    margin-top: 20px;
+    font-size: 1.3em;
+    color: #667eea;
+    font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .start-content h1 {
+        font-size: 1.8em;
+    }
+
+    .explorer-character {
+        font-size: 60px;
+    }
+
+    .worlds-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .score-info {
+        flex-direction: column;
+        gap: 10px;
+        font-size: 0.9em;
+    }
+
+    .math-problem {
+        font-size: 2.5em;
+    }
+
+    .answer-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .matching-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .memory-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .memory-card {
+        width: 80px;
+        height: 80px;
+    }
+
+    .memory-card-front,
+    .memory-card-back {
+        font-size: 2.5em;
+    }
+
+    .memory-card-front {
+        font-size: 2em;
+    }
+}
+

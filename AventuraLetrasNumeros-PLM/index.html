@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventura de las Letras y los Números</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Pantalla de inicio -->
+        <div id="start-screen" class="screen active">
+            <div class="start-content">
+                <h1>🔍 Aventura de las Letras y los Números</h1>
+                <div class="character-intro">
+                    <div class="explorer-character">🧒</div>
+                    <p>¡Hola! Soy Alex, el explorador. Ayúdame a recuperar las letras y números perdidos en diferentes mundos mágicos.</p>
+                </div>
+                <button id="start-btn" class="game-btn">¡Comenzar Aventura!</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de selección de mundo -->
+        <div id="world-selection" class="screen">
+            <h2>🌍 Elige un Mundo</h2>
+            <div id="worlds-container" class="worlds-grid">
+                <!-- Los mundos se generan dinámicamente -->
+            </div>
+            <button id="back-to-start" class="game-btn secondary">Volver</button>
+        </div>
+
+        <!-- Pantalla de juego -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="score-info">
+                    <span>⭐ Estrellas: <span id="stars-count">0</span></span>
+                    <span>📚 Letras: <span id="letters-collected">0</span></span>
+                    <span>🔢 Números: <span id="numbers-collected">0</span></span>
+                </div>
+                <button id="pause-btn" class="icon-btn">⏸️</button>
+            </div>
+
+            <div id="game-content">
+                <!-- Contenido del minijuego se carga aquí dinámicamente -->
+            </div>
+
+            <div class="game-footer">
+                <button id="hint-btn" class="game-btn secondary">💡 Pista</button>
+                <button id="skip-btn" class="game-btn secondary">⏭️ Saltar</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de resultados -->
+        <div id="results-screen" class="screen">
+            <div class="results-content">
+                <h2 id="result-title">¡Excelente! 🎉</h2>
+                <div id="result-message"></div>
+                <div class="rewards">
+                    <div class="reward-item">⭐ +<span id="stars-earned">0</span></div>
+                    <div class="reward-item">📚 +<span id="letters-earned">0</span></div>
+                    <div class="reward-item">🔢 +<span id="numbers-earned">0</span></div>
+                </div>
+                <button id="next-level-btn" class="game-btn">Siguiente Nivel</button>
+                <button id="back-to-worlds" class="game-btn secondary">Volver a Mundos</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de desbloqueo (Libro Mágico / Castillo Numérico) -->
+        <div id="unlock-screen" class="screen">
+            <div class="unlock-content">
+                <h2 id="unlock-title">¡Mundo Completado! 🎊</h2>
+                <div id="unlock-reward"></div>
+                <p id="unlock-message"></p>
+                <button id="unlock-ok-btn" class="game-btn">¡Genial!</button>
+            </div>
+        </div>
+
+        <!-- Modal de pausa -->
+        <div id="pause-modal" class="modal">
+            <div class="modal-content">
+                <h3>Juego Pausado</h3>
+                <button id="resume-btn" class="game-btn">Continuar</button>
+                <button id="quit-btn" class="game-btn secondary">Salir</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
